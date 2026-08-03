@@ -30,7 +30,7 @@ ctk.set_default_color_theme("blue")
 class ProMasterApp(ctk.CTk):
     def __init__(self):
         super().__init__()
-        self.title("SQL Stres Test - Pro Master")
+        self.title("SQL Performance Tester")
         self.geometry("1200x700")
         
         self.configure(fg_color="#3B5998")

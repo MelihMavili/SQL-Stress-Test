@@ -13,7 +13,7 @@ echo.
 :: 2. Derleme Asamasi (Python uzerinden modul olarak cagiriyoruz)
 echo [BILGI] Python uzerinden PyInstaller tetikleniyor, lutfen bekleyin...
 echo.
-python -m PyInstaller --noconsole --onedir --name "SQL_Stres_Test_ProMaster" --icon="app_icon.ico" --add-data "diskspd.exe;." --add-data "app_icon.ico;."  --hidden-import customtkinter --hidden-import pyodbc --hidden-import openpyxl --hidden-import sqlalchemy --add-data "Orbitron.ttf;." main.py
+python -m PyInstaller --noconsole --onedir --name "SQL-Performance-Tester" --icon="app_icon.ico" --add-data "diskspd.exe;." --add-data "app_icon.ico;."  --hidden-import customtkinter --hidden-import pyodbc --hidden-import openpyxl --hidden-import sqlalchemy --add-data "Orbitron.ttf;." main.py
 echo.
 echo =======================================================
 echo ISLEM TAMAMLANDI!
