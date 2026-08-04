@@ -13,7 +13,6 @@ class StorageTestEngine:
         clean_drive = drive_letter.replace("\\", "").strip() # Örn: "D:"
         self.base_drive = clean_drive
         
-        # Seçilen diskte güvenli bir test klasörü oluştur (Yetki hatasını önler)
         folder_path = os.path.join(f"{clean_drive}\\", "ProMaster_StorageTest")
         if not os.path.exists(folder_path):
             try:
@@ -37,17 +36,16 @@ class StorageTestEngine:
         if not os.path.exists(self.exe_path):
             raise FileNotFoundError("diskspd.exe proje dizininde bulunamadı!")
 
-        # DiskSpd komut satırı parametreleri
         cmd = [
             self.exe_path,
-            "-c100M",                  # 100 MB test dosyası
-            f"-t{thread_count}",        # Thread sayısı
-            f"-w{write_percent}",       # Yazma yüzdesi (%50 okuma, %50 yazma)
-            f"-b{block_size}",          # Blok boyutu
-            f"-d{duration_sec}",        # Süre (saniye)
-            "-h",                       # Donanım önbelleğini bypass et
-            "-L",                       # Gecikme istatistikleri
-            self.test_file_path         # Hedef dosya yolu (Dinamik disk)
+            "-c100M",                  
+            f"-t{thread_count}",       
+            f"-w{write_percent}",      
+            f"-b{block_size}",          
+            f"-d{duration_sec}",       
+            "-h",                      
+            "-L",                      
+            self.test_file_path         
         ]
 
         try:

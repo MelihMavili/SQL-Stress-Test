@@ -23,10 +23,8 @@ class DatabaseExplorer:
         try:
             self.current_database = database
             
-            # Port varsa SQL Server formatına (Sunucu,Port) getiriyoruz
             full_server = f"{self.server},{self.port}" if self.port else self.server
             
-            # Temel bağlantı stringini hazırlıyoruz
             conn_str = (
                 f"DRIVER={self.driver};"
                 f"SERVER={full_server};"
@@ -34,16 +32,13 @@ class DatabaseExplorer:
                 "TrustServerCertificate=yes;"
             )
             
-            # Kullanıcının seçtiği kimlik doğrulama yöntemine göre stringi tamamlıyoruz
             if self.use_windows_auth:
                 conn_str += "Trusted_Connection=yes;"
             else:
                 conn_str += f"UID={self.username};PWD={self.password};"
 
-            # URL Encode işleminden geçirip SQLAlchemy motorunu kuruyoruz
             params = urllib.parse.quote_plus(conn_str)
             
-            # fast_executemany=True parametresini ekleyerek performansı artırıyoruz
             self.engine = create_engine(f"mssql+pyodbc:///?odbc_connect={params}", fast_executemany=True)
             
             with self.engine.connect() as conn:
@@ -118,7 +113,7 @@ class DatabaseExplorer:
         self.engine = None
         self.inspector = None
         self.current_database = None
-        self.active_blocking_conn = None # Aktif blokaj bağlantısını tutmak için
+        self.active_blocking_conn = None
 
     def get_active_sessions(self):
         """
@@ -157,7 +152,7 @@ class DatabaseExplorer:
             print(f"Aktif oturumlar çekilemedi: {e}")
             return []
         
-    # (Diğer connect, get_available_databases, get_all_tables_and_columns metotları aynı kalacak...)
+    
 
     def kill_session(self, session_id):
            """
@@ -167,10 +162,8 @@ class DatabaseExplorer:
                return False
            try:
                from sqlalchemy import text
-               # AUTOCOMMIT özelliği ekleyerek transaction bloğunu devre dışı bırakıyoruz
                with self.engine.connect().execution_options(isolation_level="AUTOCOMMIT") as conn:
                    conn.execute(text(f"KILL {session_id}"))
-                   # conn.commit() satırına artık gerek yok çünkü autocommit devrede
                    return True
            except Exception as e:
                print(f"Kill hatası: {e}")
@@ -187,9 +180,8 @@ class DatabaseExplorer:
             cursor.execute("BEGIN TRANSACTION;")
             cursor.execute(f"SELECT TOP 1 * FROM {table_name} WITH (UPDLOCK, HOLDLOCK);")
             
-            # Uzun süre beklemek yerine dışarıdan iptal sinyali gelene kadar döngüde uyutuyoruz
             import time
-            for _ in range(60): # Maksimum 60 saniye
+            for _ in range(60): 
                 if not self.active_blocking_conn:
                     break
                 time.sleep(1)
@@ -219,15 +211,12 @@ class DatabaseExplorer:
         if not self.engine:
             return
         try:
-            # Ayrı bir bağlantı açıp açık transaction ile bekletiyoruz
             conn = self.engine.raw_connection()
             cursor = conn.cursor()
             
             cursor.execute(f"BEGIN TRANSACTION;")
-            # Tabloya UPDLOCK koyarak okunmasını/yazılmasını kilitliyoruz
             cursor.execute(f"SELECT TOP 1 * FROM {table_name} WITH (UPDLOCK, HOLDLOCK);")
             
-            # 30 saniye boyunca kilidi elde tutması için uyutuyoruz
             import time
             time.sleep(30)
             

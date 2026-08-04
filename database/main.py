@@ -15,10 +15,10 @@ def get_resource_path(relative_path):
         return os.path.join(sys._MEIPASS, relative_path)
     return os.path.join(os.path.abspath(os.path.dirname(__file__)), relative_path)
 
-font_path = get_resource_path("Orbitron.ttf") # İndirdiğin fontun tam adı
+font_path = get_resource_path("Orbitron.ttf") 
 
 try:
-    # CustomTkinter'ın font yöneticisi ile fontu sisteme anlık olarak tanıtıyoruz
+
     ctk.FontManager.load_font(font_path)
 except Exception as e:
     print(f"Font yüklenemedi: {e}")
@@ -39,12 +39,11 @@ class ProMasterApp(ctk.CTk):
         self.last_conn_info = {
             "server": "localhost",
             "port": "1433",
-            "auth_type": 1,  # 1: Windows, 2: SQL Auth
+            "auth_type": 1,  
             "user": "",
             "pwd": ""
         }
         
-        # Ekranların yükleneceği ana kapsayıcı
         self.container = ctk.CTkFrame(self, fg_color="transparent")
         self.container.pack(fill="both", expand=True)
         
@@ -142,7 +141,6 @@ class ProMasterApp(ctk.CTk):
         ctk.CTkLabel(popup, text="Kimlik Doğrulama Türü:", font=("Segoe UI", 12, "bold"), text_color="white").pack(pady=0, padx=20, anchor="w")
         auth_var = ctk.IntVar(value=self.last_conn_info["auth_type"])
         
-        # SQL Auth alanlarını gizleyip gösterebilmek için çerçeve
         sql_auth_frame = ctk.CTkFrame(popup, fg_color="transparent")
         
         ctk.CTkLabel(sql_auth_frame, text="Kullanıcı Adı:", font=("Segoe UI", 12), text_color="white").pack(pady=(5, 0), padx=20, anchor="w")

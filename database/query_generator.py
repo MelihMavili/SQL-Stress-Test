@@ -4,7 +4,7 @@ class DynamicQueryGenerator:
     def __init__(self, schema_data):
         self.schema = schema_data
         self.tables = list(schema_data.keys())
-        self.parameter_sniffing_enabled = False # Başlangıçta kapalı
+        self.parameter_sniffing_enabled = False 
 
     def set_parameter_sniffing(self, enabled: bool):
         """Arayüzden gelen Checkbox durumuna göre Parameter Sniffing modunu açar/kapatır."""
@@ -21,13 +21,9 @@ class DynamicQueryGenerator:
     def generate_heavy_select(self):
         table_name = random.choice(self.tables)
         
-        # Eğer Parameter Sniffing modu açıksa, sorguları plan cache'i zehirleyecek 
-        # uç parametreler veya garip filtre dağılımlarıyla üretiyoruz (%20 ihtimalle aşırı uç senaryo)
         if self.parameter_sniffing_enabled and random.random() < 0.30:
             int_col = self._get_random_column(table_name, "int")
             if int_col:
-                # Normalde verilerin %99'u 1 ile 100 arasındayken, 
-                # bilerek 999999 gibi tabloda neredeyse hiç olmayan veya tüm tabloyu taratacak uç bir değer seçiyoruz.
                 poison_val = random.choice([999999, -1, 0, 55555])
                 return f"SELECT TOP 5000 * FROM {table_name} WHERE {int_col} = {poison_val} -- [POISONED PLAN CACHE]"
 

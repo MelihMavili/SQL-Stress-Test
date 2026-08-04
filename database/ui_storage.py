@@ -31,11 +31,9 @@ class StorageTestFrame(ctk.CTkFrame):
         self.top_frame = ctk.CTkFrame(self, fg_color="#2C4372")
         self.top_frame.pack(pady=10, padx=20, fill="x")
         
-        # Sol Menü Butonu
         self.btn_back_menu = ctk.CTkButton(self.top_frame, text="◀ Menü", font=("Segoe UI", 13, "bold"), fg_color="#1e2f4f", hover_color="#141f33", width=70, command=self.go_back_to_menu)
         self.btn_back_menu.pack(side="left", padx=15, pady=15)
         
-        # Disk Seçimi
         self.lbl_drive = ctk.CTkLabel(self.top_frame, text="Test Diski:", font=("Segoe UI", 12, "bold"), text_color="white")
         self.lbl_drive.pack(side="left", padx=(10, 5))
         
@@ -50,11 +48,9 @@ class StorageTestFrame(ctk.CTkFrame):
             
         self.combo_drive.pack(side="left", padx=(0, 15), pady=15)
 
-        # Dosya Sil Butonu
         self.btn_storage_drop = ctk.CTkButton(self.top_frame, text="🗑️ Dosyayı Sil", width=110, fg_color="#900C3F", hover_color="#581845", command=self.drop_storage_table)
         self.btn_storage_drop.pack(side="left", padx=10, pady=15)
 
-        # Thread Seçimi
         self.lbl_storage_thread = ctk.CTkLabel(self.top_frame, text="Thread: 2", font=("Segoe UI", 12), text_color="white")
         self.lbl_storage_thread.pack(side="left", padx=(15, 5), pady=15)
         
@@ -62,20 +58,15 @@ class StorageTestFrame(ctk.CTkFrame):
         self.slider_storage_thread.set(2)
         self.slider_storage_thread.pack(side="left", padx=5, pady=15)
 
-        # Başlat Butonu
         self.btn_start_storage = ctk.CTkButton(self.top_frame, text="▶ Başlat", width=90, fg_color="#27ae60", hover_color="#1e8449", command=self.start_storage_test)
         self.btn_start_storage.pack(side="left", padx=(20, 10), pady=15)
 
-        # SAĞ ÜST KÖŞE BUTONLARI
-        # Excel Butonu
         self.btn_export = ctk.CTkButton(self.top_frame, text="📥", font=("Segoe UI", 18), fg_color="#1F4E78", hover_color="#12304f", state="disabled", width=35, height=35, command=self.export_storage_queries_excel)
         self.btn_export.pack(side="right", padx=15, pady=15)
 
-        # Ekran Temizle Butonu
         self.btn_clear_monitor = ctk.CTkButton(self.top_frame, text="🗑️", font=("Segoe UI", 16), fg_color="#1e2f4f", hover_color="#141f33", width=35, height=35, command=self.clear_monitor)
         self.btn_clear_monitor.pack(side="right", padx=5, pady=15)
 
-        # Tam Ekran Butonu
         self.btn_toggle_monitor = ctk.CTkButton(self.top_frame, text="🔍 Tam Ekran", fg_color="#205081", hover_color="#153657", width=110, height=35, command=self.toggle_full_monitor)
         self.btn_toggle_monitor.pack(side="right", padx=10, pady=15)
 

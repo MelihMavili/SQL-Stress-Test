@@ -17,7 +17,6 @@ class AlwaysOnEngine:
         if not self.db or not self.db.engine:
             return {"error": "Veritabanı bağlantısı bulunamadı."}
         
-        # is_local = 0 filtresi ile sadece Secondary (DR) hedefine giden verileri alıyoruz
         query = """
         SELECT 
             ag.name AS AG_Name,

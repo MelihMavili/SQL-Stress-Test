@@ -17,14 +17,12 @@ class AlwaysOnTestFrame(ctk.CTkFrame):
         self.running = False
         self.active_threads = []
         
-        # Test istatistikleri için hafıza
         self.test_duration_sec = 60
         self.start_time = 0
         self.metrics_history = {"log_send": [], "redo": []}
         
         self.setup_ui()
         
-        # Sayfa açıldığında kullanıcıya Prod/Test ortamı uyarısını göster
         self.after(500, self.show_environment_warning)
 
     def show_environment_warning(self):
@@ -60,7 +58,6 @@ class AlwaysOnTestFrame(ctk.CTkFrame):
         self.btn_dr_connect = ctk.CTkButton(self.top_frame, text="Bağlan", width=70, fg_color="#205081", hover_color="#153657", command=self.connect_to_dr)
         self.btn_dr_connect.pack(side="left", padx=5)
 
-        # Süre Seçimi
         self.lbl_duration = ctk.CTkLabel(self.top_frame, text="⏱ Test Süresi:", font=("Segoe UI", 12, "bold"), text_color="white")
         self.lbl_duration.pack(side="left", padx=(20, 5))
         
@@ -124,7 +121,6 @@ class AlwaysOnTestFrame(ctk.CTkFrame):
         threading.Thread(target=self._dr_connect_thread, args=(dr_server,), daemon=True).start()
 
     def _dr_connect_thread(self, server_name):
-        # Primary DB ile aynı bağlantı yöntemini (Windows veya SQL Auth) DR için de kullanıyoruz
         temp_dr = DatabaseExplorer(
             server=server_name, 
             port=self.primary_db.port,
@@ -197,7 +193,6 @@ class AlwaysOnTestFrame(ctk.CTkFrame):
                     log_send = metric['log_send_kb']
                     redo_queue = metric['redo_queue_kb']
                     
-                    # Verileri analiz için listeye kaydet
                     self.metrics_history["log_send"].append(log_send)
                     self.metrics_history["redo"].append(redo_queue)
                     
@@ -236,7 +231,7 @@ class AlwaysOnTestFrame(ctk.CTkFrame):
         self.monitor_log("-" * 65)
         
         # --- AKILLI DARBOĞAZ YORUMLAMA (INSIGHTS) ---
-        threshold = 500 # 500 KB ortalamayı darboğaz sınırı olarak kabul ediyoruz
+        threshold = 500 
         
         if avg_log > threshold and avg_redo < threshold:
             insight = "💡 BULGU: Ağ (Network) bant genişliğiniz yetersiz kalıyor! Ana sunucu veriyi işliyor ancak DR sunucusuna gönderirken yolda loglar yığılıyor."

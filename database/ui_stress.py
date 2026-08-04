@@ -58,7 +58,6 @@ class StressTestFrame(ctk.CTkFrame):
 
         self.top_frame.grid_columnconfigure(4, weight=1)
 
-        # --- BEYAZ ALAN 1: Excel MS Eşiği (CTkEntry yapıldı) ---
         self.ent_excel_ms = ctk.CTkEntry(
             self.top_frame, 
             width=70,
@@ -91,7 +90,6 @@ class StressTestFrame(ctk.CTkFrame):
         self.lbl_repeat = ctk.CTkLabel(self.load_frame, text="Tekrar:", font=("Segoe UI", 12))
         self.lbl_repeat.grid(row=0, column=2, padx=10, pady=10, sticky="w")
 
-        # --- BEYAZ ALAN 2: Tekrar Sayısı (CTkEntry yapıldı) ---
         self.ent_repeat = ctk.CTkEntry(
             self.load_frame, 
             width=60,
@@ -143,7 +141,6 @@ class StressTestFrame(ctk.CTkFrame):
         )
         self.combo_filter.pack(side="left")
 
-        # --- BEYAZ ALAN 3: Yavaşlık MS Eşiği (CTkEntry yapıldı) ---
         self.ent_slow_threshold = ctk.CTkEntry(
             self.filter_container,
             width=70,
@@ -462,7 +459,6 @@ class StressTestFrame(ctk.CTkFrame):
                 pass
 
     def worker_loop(self, worker_id):
-        # Tekrar sayısını CTkEntry'den güvenli bir şekilde okuyoruz (Hatalı giriş olursa varsayılan 1 alınır)
         try:
             repeat_count = int(self.ent_repeat.get().strip())
         except ValueError:
